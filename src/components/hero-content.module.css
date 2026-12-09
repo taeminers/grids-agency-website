@@ -11,6 +11,15 @@
   padding-top: clamp(6.5rem, 12svh, 8rem);
   padding-bottom: clamp(2.5rem, 5vw, 5rem);
 }
+.sky {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 48%;
+  pointer-events: none;
+  opacity: .72;
+  background: linear-gradient(#62b0ed, #d8efff);
+  mask-image: radial-gradient(ellipse 48% 100% at 50% 0%, #000 48%, transparent 100%);
+}
 .hero::after {
   content: "";
   position: absolute;

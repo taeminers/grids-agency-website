@@ -13,6 +13,7 @@ import styles from "./hero-content.module.css";
 import Container from "./container";
 import ConsultationLink from "./consultation-link";
 
+const CloudSky = dynamic(() => import("./originkit/ui/cloud-sky"), { ssr: false });
 const GlassRibbon = dynamic(() => import("./coin-preview/composition-scene"), { ssr: false });
 const koreanHeroFont = localFont({
   src: "../../public/fonts/suit/SUIT-Medium.woff2",
@@ -43,6 +44,13 @@ export default function HeroContent() {
   const onUnavailable = useCallback(() => { setFailed(true); setReady(false); }, []);
 
   return <section id="home-hero" className={styles.hero} aria-labelledby="hero-heading" lang={locale}>
+    <div className={styles.sky} aria-hidden="true">
+      <CloudSky background="#62b0ed" baseColor="#d8efff" accentColor="#ffffff"
+        sun={{ x: 78, y: 82, glow: "rgba(255, 249, 222, .8)" }}
+        clouds={{ softness: 115, shadow: 65, cirrus: 35 }} pointer={{ parallax: 0, wind: 0 }}
+        density={58} size={105} speed={14} paused={reduced || paused} pixelRatio={1}
+        style={{ minWidth: 0, minHeight: 0 }} />
+    </div>
     <div className={styles.stage}>
       {failed && <div className={styles.poster} aria-hidden="true">
         <picture>
