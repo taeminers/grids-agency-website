@@ -2,7 +2,7 @@
 
 import { useId, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { LayoutGroup, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { Accordion } from "radix-ui";
 import {
   Globe2,
@@ -19,6 +19,7 @@ import PricingNotes from "./pricing-notes";
 import { useReducedMotionPreference } from "@/components/coin-preview/use-reduced-motion";
 import { packageAmount, packageServices, type Copy } from "./pricing-data";
 import styles from "./pricing-service-explorer.module.css";
+import listing from "../blog/listing.module.css";
 import PricingExamples from "./pricing-examples";
 
 const services = [
@@ -73,9 +74,9 @@ export default function PricingServiceExplorer() {
       onClick={() => selectService(id)}
       onKeyDown={(event) => {
         const next =
-          event.key === "ArrowRight"
+          (event.key === "ArrowRight" || event.key === "ArrowDown")
             ? (index + 1) % services.length
-            : event.key === "ArrowLeft"
+            : (event.key === "ArrowLeft" || event.key === "ArrowUp")
               ? (index - 1 + services.length) % services.length
               : event.key === "Home"
                 ? 0
@@ -90,18 +91,6 @@ export default function PricingServiceExplorer() {
           [next]?.focus({ preventScroll: true });
       }}
     >
-      {selected === id && (
-        <motion.span
-          className={styles.serviceSelection}
-          layoutId="service-selection"
-          transition={
-            reduced
-              ? { duration: 0 }
-              : { type: "spring", bounce: 0, duration: 0.4 }
-          }
-          aria-hidden="true"
-        />
-      )}
       <Icon
         className={styles.serviceIcon}
         size={20}
@@ -124,17 +113,10 @@ export default function PricingServiceExplorer() {
   const packagePrice = service && tier ? money(packageAmount(service, tier)) : null;
 
   return (
-    <section aria-label={t("packages.serviceLabel")}>
-      <div className={styles.selectorToolbar}>
-        <button id={`${selectorId}-rules`} type="button" className={styles.guideButton}
-          aria-pressed={showRules} aria-controls="pricing-service-content"
-          onClick={() => setShowRules(value => !value)}>
-          <ReceiptText size={15} strokeWidth={1.6} aria-hidden="true" />
-          {t("explorer.services.rules.title")}
-        </button>
-      </div>
-      <LayoutGroup id={selectorId}>
-        <motion.div ref={selectorRef} className={styles.serviceGrid} role="tablist"
+    <>
+      <aside className={listing.sidebar}>
+        <header className={listing.indexHeader}><h1>{t("metaTitle")}</h1></header>
+        <div ref={selectorRef} className={styles.serviceGrid} role="tablist" aria-orientation="vertical"
           aria-label={t("packages.serviceLabel")}>
           <div className={styles.serviceRow} role="presentation">
             <p id={`${selectorId}-build-label`} className={styles.groupLabel} aria-hidden="true">{t("explorer.groups.build")}</p>
@@ -148,8 +130,16 @@ export default function PricingServiceExplorer() {
               {renderService(services[services.length - 1], services.length - 1)}
             </div>
           </div>
-        </motion.div>
-      </LayoutGroup>
+        </div>
+      <div className={styles.selectorToolbar}>
+        <button id={`${selectorId}-rules`} type="button" className={styles.guideButton}
+          aria-pressed={showRules} aria-controls="pricing-service-content"
+          onClick={() => setShowRules(value => !value)}>
+          <ReceiptText size={15} strokeWidth={1.6} aria-hidden="true" />
+          {t("explorer.services.rules.title")}
+        </button>
+      </div>
+      </aside>
 
       <div
         id="pricing-service-content"
@@ -301,11 +291,15 @@ export default function PricingServiceExplorer() {
                 </div>
               )}
             </div>
+            <aside className={styles.guidance} aria-label={t("guidanceLabel")}>
+              <strong>{t("budgetNote")}</strong>
+              <p>{t("description")} · KRW · {t("vatNote")}</p>
+            </aside>
             <PricingNotes />
             {selected !== "growth" && <PricingExamples service={selected} />}
           </>
         )}
       </div>
-    </section>
+    </>
   );
 }

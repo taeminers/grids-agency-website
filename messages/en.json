@@ -1032,10 +1032,11 @@
       "description": "The admin dashboard we use at GRIDS. It brings website visits, inquiry starts, and lead conversions into one clear view, making it easier to understand the data behind the business."
     },
     "Index": {
-      "title": "Our work",
+      "title": "Our Work",
       "headline": "Ideas made real.",
       "headlineSecondary": "Possibilities realized.",
-      "description": "From websites and platforms to brand films.\nExplore what we’ve brought to life at GRIDS.",
+      "contactLabel": "Work with us",
+      "description": "This collection includes only projects we can share publicly. We keep projects private at our clients’ request or under a nondisclosure agreement (NDA). We also exclude internal systems that contain live data.",
       "filterLabel": "Filter projects",
       "filters": {
         "all": "All work",
@@ -1052,7 +1053,7 @@
       "detailNavigation": "Archive navigation",
       "projectNavigation": "More projects",
       "note": "Selected public work and website demos. Some client projects remain private, in line with our clients’ wishes and confidentiality agreements.",
-      "disclosurePreview": "Only work we can share publicly.",
+      "disclosurePreview": "Only projects we can share publicly.",
       "disclosureNotice": "A note on confidentiality",
       "disclosureHeadline": "Some work stays\nbetween us and our clients.",
       "disclosureDescription": "This is a selection of work we can share. Projects covered by client requests or nondisclosure agreements (NDAs), and internal systems containing live data, remain private.\n\nProtecting our clients’ trust matters as much as showing our work."

@@ -82,3 +82,53 @@ Home and Pricing share these internal spacing tokens. Keep them separate from th
 - `--site-detail-gap`: closely related details and list items (.75rem).
 
 Use `rem`-based tokens for structural content spacing. `em` remains appropriate for text-relative inline logos and optical offsets. Preserve compact control geometry, accordion label alignment, product demo internals, hero clearance, and scroll-animation tracks; they do not need the same spacing as standalone cards. Do not increase section gaps to compensate for cramped card interiors.
+
+## Reading the current homepage
+
+Use the homepage as the visual reference when a route redesign is requested. The patterns below describe the current implementation. The Archive and Pricing guidance that follows maps those patterns to different content and tasks.
+
+### Hierarchy and bilingual type
+
+| Role | Homepage treatment | Where to inspect |
+| --- | --- | --- |
+| Page introduction | A centered, two-line headline above two actions. The ribbon has its own full-width stage behind them. The description sits below the stage in a reading container, with a 35rem text measure. | `hero-content.tsx` and `hero-content.module.css` |
+| Korean display | SUIT Medium, 500, 40–72px on desktop and 32–48px below 768px. Leading 1.14, tracking −.035em. Keep Korean words together. | Korean local font and `:lang(ko)` in the hero |
+| English display | Inherited sans, 500, 32–64px on desktop and 28–44px below 768px. Leading 1.08, tracking −.045em. Give longer English actions room to wrap as a group. | `:lang(en)` and the mobile hero rules |
+| Section title and description | Use the shared section scale above. The first line is ink (#20211f), the continuation is softer (#707c85), and supporting copy is #53616c with −.015em tracking. Balance short headings. Use the higher-contrast text override where requested. | `home-typography.module.css` |
+| Card title and explanation | Offering titles are 22–28px, 500, leading 1.25, tracking −.035em. Their paragraphs are 16px, leading 1.7, tracking −.02em. Keep price qualifiers, credits and descriptive copy subordinate to the item they explain. | `home-offerings.module.css` |
+| Controls | The consultation action uses a 12px, weight-500 label with −.01em tracking. Demo tabs use 11px, weight 500, leading 1.4 and −.02em tracking. These are compact control scales, not paragraph sizes. | `consultation-link.module.css`, `website-preview.module.css` |
+
+Component filenames in this section are relative to `src/components/`. Keep semantic heading order independent of text size. Test Korean word boundaries and English line length separately with the actual translations in `messages/`.
+
+### Color, material and action hierarchy
+
+- **Brand artwork.** Use the existing blue (#277db8), sky (#8bcff0) and ice (#d8efff) tokens for GRIDS-owned illustration, lighting and focus accents. The pale hero field carries the blue glass ribbon. The blog horizon uses blue light against a dark field. These give a section a distinct identity without requiring blue text on every surface. Keep client photography, project artwork, logos and product UI in their own palettes.
+- **Reading and selection surfaces.** The Websites & Applications shelf is opaque white. The selected tab is black with white text. Inactive tabs have dark text and a subtle neutral hover. Web App, CRM, Automation and Chatbot each have a white preview background. The product interface inside each panel keeps its own colors. The panel frame and the shelf are separate elements in `website-preview.module.css`.
+- **Glass.** Reserve optical effects for layers that benefit from depth, such as the floating navigation and a frame over artwork. The shared offering glass surface has a tinted fill, edge highlights and blur, plus solid fallbacks in `offering-glass.module.css`. Keep labels on a clearly legible plane. Put a service selector on the solid shelf even when its surrounding card uses glass.
+- **Actions.** Reuse `ConsultationLink` for a destination and `ConsultationAction` for a button. The default primary is near-black (#101112), with a light label, 44px minimum height, 8px corners and a 32px contrasting arrow tile. The default icon is a 16px chevron with a 3.5 stroke. The dark blog card inverts this treatment. The hero Portfolio link is a secondary action with open corner marks and its own infinity icon. Preserve that deliberate distinction. An icon that opens, closes or expands content should communicate its actual behavior.
+
+### Alignment, space and movement
+
+Use the large section gaps in the table above for distinct chapters. Keep the closer card and detail spacing for items people compare. Offerings uses two equal columns and collapses to one below 1024px. FAQ aligns its heading and content on corresponding 1.6:1 tracks, then stacks them below 1024px. Use `minmax(0, 1fr)` for flexible tracks so long labels can wrap. Edge-to-edge artwork and capped text can share a viewport without sharing a width constraint.
+
+The hero's canvas fills its full-bleed stage. Moving text into the canvas sizing flow changes its aspect ratio and apparent scale. The statement has a 100svh stage within an enhanced 150svh track (145svh on mobile), followed by the continuous content sheet. This is a homepage composition. A service selector needs only a short state transition. The website preview fades its incoming panel over 180ms and disables the reveal under reduced motion. Keep keyboard selection and focus available while panels change.
+
+**Rendered reference.** At 1920px viewport width, the Korean hero heading measured 72px, the Featured Work heading 44px, its content 1440px wide and its incoming gap 240px. At 390px those values were 32px, 28px, 327px and 128px. The tab shelf computed to opaque white at both widths. The 327px measure includes the effect of this browser's reserved scrollbar space. Use computed bounds and the shared tokens when comparing another browser.
+
+## Applying the reference to Archive and Pricing
+
+The following are implementation recommendations for a future route change. Start with the existing route components and preserve their content, locale-aware destinations, analytics and interaction state.
+
+| Route and task | Apply the homepage pattern | Avoid |
+| --- | --- | --- |
+| Archive — browse projects | Start at `src/components/archive/archive-wrapper.tsx` and `archive-grid.tsx`. Align the introduction and gallery to the same content edges. Give the project image the largest area, then the project name, then credits or category. Keep a deliberate gap above the gallery and use card-gap spacing between related projects. | Stretching the gallery to the width of background artwork, tinting client images blue, or applying the display-heading scale to every project name. |
+| Archive — inspect a project | Keep the gallery card, clipping layer and project sheet on the existing 8px geometry. Give the sheet a clear title, readable details and an identifiable close control. Restore keyboard focus to the originating card after dismissal. | Applying glass to the whole reading surface or making users finish an animation before they can close the sheet. |
+| Pricing — choose a service | Start at `src/components/pricing/pricing-content.tsx`, `pricing-header.tsx` and `pricing-service-explorer.tsx`. Keep the header and explorer aligned to the existing Container. Where controls select one service, use the white shelf and black selected state. Keep selection distinct from the consultation CTA. | Giving every service its own accent gradient, styling all options as primary actions, or nesting another gutter inside the explorer. |
+| Pricing — understand an offer | Group the service name, amount, billing unit and scope together. Align equivalent fields across cards. Use quieter supporting type for scope notes and a shared consultation action for the next step. On mobile, keep the unit and qualifications with their price. Retain the existing pricing data and service-specific examples. | Separating the amount from its unit with a section-sized gap, hiding essential qualifications in hover states, or recoloring a product demo to signal a selected service. |
+
+### Acceptance checks for a future implementation
+
+1. Compare a normal reload at 390px, 1440px and 1920px with the homepage. Measure an actual content container and section gap. Verify document scroll width fits the viewport and horizontally scrollable controls stay inside their parent.
+2. Check one complete task per route with pointer and keyboard. Open and dismiss an Archive project and confirm focus returns. On Pricing, change service, read its amount and scope, then follow its localized action. Verify focus remains visible on white and black.
+3. Review Korean and English with enlarged text. Look for clipped titles, truncated price units, labels overlapping artwork and controls hidden by navigation. Inspect card clipping at both narrow and wide sizes.
+4. Check reduced motion, increased contrast and reduced transparency. Verify content and actions remain usable with art or animation disabled. Compare client artwork against its original colors and check selected-state contrast on the solid shelf.

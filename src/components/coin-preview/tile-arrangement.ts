@@ -67,7 +67,10 @@ export function getRibbonArrangement(aspect: number, mobileViewport = false) {
   const anchors = mobileViewport || aspect < 1.1 ? mobile : aspect < 1.85 ? tablet : desktop;
   const first = anchors[0];
   const last = anchors.at(-1)!;
-  const spacing = (last.u - first.u) / (anchors.length - 1);
+  // Path anchors describe the curve. Space the moving tiles independently
+  // so the taller outer faces have room throughout the loop.
+  const count = anchors === desktop ? 7 : anchors === tablet ? 5 : 3;
+  const spacing = (last.u - first.u) / (count - 1);
   const start = first.u - spacing * 2.5;
   const end = last.u + spacing * 2.5;
   return {
@@ -76,7 +79,7 @@ export function getRibbonArrangement(aspect: number, mobileViewport = false) {
     end,
     period: end - start,
     points: [{ ...first, u: start }, ...anchors, { ...last, u: end }],
-    origins: [first.u - spacing * 2, first.u - spacing, ...anchors.map(tile => tile.u), last.u + spacing, last.u + spacing * 2],
+    origins: Array.from({ length: count + 4 }, (_, index) => first.u + (index - 2) * spacing),
   };
 }
 

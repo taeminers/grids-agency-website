@@ -1,15 +1,13 @@
 "use client";
 
 import Container from "@/components/container";
-import PricingHeader from "./pricing-header";
 import PricingServiceExplorer from "./pricing-service-explorer";
-import styles from "./pricing-service-explorer.module.css";
+import listing from "../blog/listing.module.css";
 
 export default function PricingContent() {
   return (
-    <main className="min-h-screen bg-background text-foreground">
-      <PricingHeader />
-      <Container className={styles.container}>
+    <main className={listing.page}>
+      <Container innerClassName={listing.layout}>
         <PricingServiceExplorer />
       </Container>
     </main>

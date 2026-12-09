@@ -1,5 +1,7 @@
 "use client";
 
+import ConsultationLink from "@/components/consultation-link";
+import { trackEvent } from "@/lib/analytics";
 import Container from "@/components/container";
 import { useLocale, useTranslations } from "next-intl";
 import { ChevronRight } from "lucide-react";
@@ -12,11 +14,12 @@ import styles from "./archive-grid.module.css";
 export function ArchiveGrid() {
   const t = useTranslations("Archive");
   const locale = useLocale();
+  const contactLabel = t("Index.contactLabel");
 
   return (
     <section className="text-foreground">
-      <ArchiveHeader />
-      <Container className="site-section">
+      <ArchiveHeader count={archiveProjects.length} />
+      <Container className={styles.gallery}>
         <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:gap-y-12">
           {archiveProjects.map((project) => {
             const title = project.title ?? t(`${project.namespace}.projectTitle`);
@@ -37,6 +40,11 @@ export function ArchiveGrid() {
             );
           })}
         </div>
+        <footer className={styles.closing}>
+          <p>{t("Index.description")}</p>
+          <ConsultationLink href={`/${locale}/connect`} label={contactLabel}
+            onClick={() => trackEvent("cta_click", { cta_location: "archive_footer", cta_text: contactLabel })} />
+        </footer>
       </Container>
     </section>
   );

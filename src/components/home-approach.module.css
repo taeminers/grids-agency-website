@@ -39,8 +39,8 @@
   transition: color 220ms ease, background-color 220ms ease;
 }
 .tab:hover { color: #20211f; background: #f8f9fa; }
-.tab[aria-selected="true"] { color: #20211f; background: #f0f2f4; }
-.tab:active { background: #e8ebee; transition-duration: 80ms; }
+.tab[aria-selected="true"] { color: #fff; background: #000; }
+.tab[aria-selected="false"]:active { background: #e8ebee; transition-duration: 80ms; }
 .tab:focus-visible { outline: 2px solid #65bbef; outline-offset: 3px; }
 .panel { display: contents; }
 .panel[hidden] { display: none; }

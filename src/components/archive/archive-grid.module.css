@@ -68,3 +68,19 @@
   .openProject, .openProject svg { transition: none; }
   .projectLink:active .openProject, .projectLink:hover .openProject svg, .projectLink:focus-visible .openProject svg { transform: none; }
 }
+
+.gallery { padding-top: var(--site-heading-space); }
+.closing {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--site-card-gap);
+  margin-top: var(--site-heading-space);
+  border-top: 1px solid #e4e8eb;
+  padding-block: var(--site-stack-gap);
+}
+.closing p { max-width: 62ch; color: #53616c; font-size: .875rem; line-height: 1.75; word-break: keep-all; }
+.closing a { flex-shrink: 0; }
+@media (max-width: 639px) {
+  .closing { flex-direction: column; align-items: flex-start; }
+}

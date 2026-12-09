@@ -5,7 +5,7 @@
 }
 
 .readingTrack[data-enhanced="true"] {
-  min-height: 200svh;
+  min-height: 150svh;
 }
 
 .stage { display: flex; align-items: center; justify-content: center; min-height: 100svh; padding-block: 96px; }
@@ -44,7 +44,7 @@
 .word {
   position: relative;
   display: inline-block;
-  color: #c8c9cb;
+  color: #626d77;
   white-space: nowrap;
 }
 
@@ -60,7 +60,7 @@
 .readingTrack:not([data-enhanced="true"]) .organization { opacity: 1 !important; transform: none !important; }
 
 @media (max-width: 767px) {
-  .readingTrack[data-enhanced="true"] { min-height: 190svh; }
+  .readingTrack[data-enhanced="true"] { min-height: 145svh; }
   .stage { padding-block: 80px; }
   .organization { width: 36px; height: 36px; }
   .statement { font-size: clamp(28px, 6.4vw, 42px); line-height: 1.5; letter-spacing: -0.04em; }
@@ -106,8 +106,8 @@
 /* Keep the completed introduction behind the incoming content sheet. The
    reading track retains its original fill/signature timing before the overlap. */
 @media (min-height: 601px) and (prefers-reduced-motion: no-preference) and (prefers-contrast: no-preference) {
-  .section:has(.readingTrack[data-enhanced="true"]) { position: sticky; top: -100svh; }
+  .section:has(.readingTrack[data-enhanced="true"]) { position: sticky; top: -50svh; }
 }
 @media (min-height: 601px) and (max-width: 767px) and (prefers-reduced-motion: no-preference) and (prefers-contrast: no-preference) {
-  .section:has(.readingTrack[data-enhanced="true"]) { top: -90svh; }
+  .section:has(.readingTrack[data-enhanced="true"]) { top: -45svh; }
 }

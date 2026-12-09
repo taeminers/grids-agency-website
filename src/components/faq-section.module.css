@@ -1,7 +1,7 @@
 .heading { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: end; gap: var(--site-heading-column-gap); margin-bottom: var(--home-heading-gap); }
 .title { composes: sectionTitle from "./home-typography.module.css"; }
 .titleSecondary { composes: secondary from "./home-typography.module.css"; }
-.heading > p { justify-self: end; text-align: right; white-space: pre-line; max-width: 400px; margin: 0 0 4px; color: #777e71; font-size: 14px; line-height: 1.85; word-break: keep-all; }
+.heading > p { justify-self: end; text-align: right; white-space: pre-line; max-width: 400px; margin: 0 0 4px; color: #56636e; font-size: 14px; line-height: 1.85; word-break: keep-all; }
 .layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: stretch; gap: var(--site-card-gap); }
 .questionList {
   position: relative;
@@ -61,7 +61,7 @@
 
 /* Glacier ice, with LOCUS as the focal point. */
 .contactCard {
-  composes: glacier from "./grainy-surface.module.css";
+  background: radial-gradient(ellipse at 75% 90%, #d8efff, transparent 55%), linear-gradient(155deg, #153750, #277db8 55%, #8bcff0);
   position: relative;
   isolation: isolate;
   display: flex;
@@ -101,12 +101,12 @@
   .questionItem { background: #f8fafc; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .questionItem[data-state="open"] { background: #eaf3f9; }
   .indicator { background: #e7eff5; }
-  .contactCard { background: #d7eff4; }
+  .contactCard { background: #277db8; }
   .contactCard::before { display: none; }
   .answer { color: #425d72; }
 }
 @media (prefers-contrast: more) {
-  .contactCard { background: #15677a; }
+  .contactCard { background: #164b70; }
   .contactCard::after { display: none; }
   .questionItem, .contactCard { outline: 1px solid #8798a6; outline-offset: -1px; }
   .indicator { outline: 1px solid #8798a6; outline-offset: -1px; }

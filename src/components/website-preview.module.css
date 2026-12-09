@@ -12,7 +12,8 @@
 }
 .stack { --preview-height: 390px; position: relative; z-index: 1; width: 100%; min-width: 0; max-width: 480px; }
 .shelf {
-  composes: surface from "./offering-glass.module.css";
+  background: #fff;
+  border: 1px solid #fff;
   width: 94%;
   margin-inline: auto;
   padding: 7px 6px 19px;
@@ -29,7 +30,7 @@
   border: 0;
   border-radius: 8px;
   background: transparent;
-  color: #5f7486;
+  color: #333;
   font-size: 11px;
   font-weight: 500;
   line-height: 1.4;
@@ -40,12 +41,11 @@
   -webkit-tap-highlight-color: transparent;
   transition: background 160ms ease, color 160ms ease;
 }
-.tab[aria-selected="true"] { background: rgb(115 165 201 / .17); color: #244b67; box-shadow: inset 0 1px 0 rgb(255 255 255 / .65); }
+.tab[aria-selected="true"] { background: #000; color: #fff; }
 @media (hover: hover) {
-  .tab:hover { background: rgb(116 160 194 / .1); color: #244b67; }
-  .tab[aria-selected="true"]:hover { background: rgb(115 165 201 / .23); }
+  .tab[aria-selected="false"]:hover { background: #f2f2f2; }
 }
-.tab:active { background: #bed5e680; }
+.tab[aria-selected="false"]:active { background: #e5e5e5; }
 .tab:focus-visible, .panel:focus-visible { outline: 2px solid #8bcff0; outline-offset: -3px; }
 .card {
   composes: surface from "./offering-glass.module.css";
@@ -78,6 +78,10 @@
   overflow: hidden;
   color: var(--foreground);
   color-scheme: light;
+}
+.preview:is([data-service="applications"], [data-service="crm"], [data-service="automation"], [data-service="assistant"]) {
+  --background: #fff;
+  background: #fff;
 }
 .preview[data-service="assistant"] { padding: 18px; }
 .preview[data-service="crm"] { padding: 14px 0 0 14px; }
