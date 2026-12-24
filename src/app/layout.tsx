@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import { getLocale } from "next-intl/server";
+import { agencyOrigin } from "@/lib/seo";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -17,6 +18,7 @@ const geistMono = Geist_Mono({
 const isProduction = process.env.NODE_ENV === "production";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(agencyOrigin),
   title: "GRIDS AGENCY [그리즈 에이전시]",
   description:
     "서울대학교 컴퓨터공학부 기술진의 전문적인 프로그램 개발. 웹사이트, 시스템, 앱, 자동화. 모든것을 만들어드립니다.",
