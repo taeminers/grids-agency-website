@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { BlogArticleLayout } from "@/components/blog/article-layout";
@@ -13,8 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getVisibleBlogPost(slug);
   if (!post) notFound();
   return {
-    title: `${post.title} — GRIDS AGENCY`,
-    description: post.summary,
+    ...pageMetadata(post.locale, `/blog/${post.slug}`, `${post.title} — GRIDS AGENCY`, post.summary, "article"),
     robots: post.status === "draft" ? { index: false, follow: false } : undefined,
   };
 }

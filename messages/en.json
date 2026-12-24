@@ -1,4 +1,22 @@
 {
+  "Seo": {
+    "Pricing": {
+      "title": "Website Development and AI Automation Pricing | GRIDS Agency",
+      "description": "Compare template and custom website pricing and see how features and integrations affect estimates for admin systems and AI workflow automation."
+    },
+    "Portfolio": {
+      "title": "Web Development and AI Film Portfolio | GRIDS Agency",
+      "description": "Explore the JIAM medical education platform, the GRIDS internal admin system and AI brand films through project details and finished work."
+    },
+    "Home": {
+      "title": "GRIDS Agency | Web, App and AI Automation Development",
+      "description": "Explore websites, apps, internal systems and workflow automation built by GRIDS Agency. See project examples and pricing."
+    },
+    "Connect": {
+      "title": "Project Inquiries | GRIDS Agency",
+      "description": "Tell GRIDS about the website, app or workflow you have in mind. Discuss your goals, development scope, budget and timeline."
+    }
+  },
   "HomeApproach": {
     "qualityVisual": {
       "title": "Quality review",

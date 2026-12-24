@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
@@ -11,7 +12,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = archiveProjects.find((entry) => entry.slug === slug);
   if (!project) notFound();
   const t = await getTranslations({ locale, namespace: `Archive.${project.namespace}` });
-  return { title: `${project.title ?? t("projectTitle")} — GRIDS Archive`, description: t("description") };
+  return pageMetadata(locale, `/archive/${slug}`, `${project.title ?? t("projectTitle")} — GRIDS Archive`, t("description"));
 }
 
 export default async function ArchiveDetailPage({ params }: Props) {

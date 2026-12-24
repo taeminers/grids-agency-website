@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { ChevronRight, PenLine } from "lucide-react";
@@ -14,8 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Blog.index" });
   return {
-    title: `${t("title")} — GRIDS AGENCY`,
-    description: t("description"),
+    ...pageMetadata(locale, "/blog", `${t("title")} — GRIDS AGENCY`, t("description")),
     robots: getPublishedBlogPosts().length ? undefined : { index: false, follow: false },
   };
 }
