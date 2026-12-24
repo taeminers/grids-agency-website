@@ -52,6 +52,7 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <meta name="naver-site-verification" content="f4eac71b74fcda47b5c583eee0ddfd8394b04c87" />
         {isProduction && (
           <Script
             id="google-tag-manager"
